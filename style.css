@@ -1,0 +1,272 @@
+/* ========== CÀI ĐẶT CHUNG ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+body {
+  background-color: #f5f5f5;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* ========== HEADER ========== */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  background: rgba(224, 175, 204, 0.6);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+  font-size: 1.5em;
+  font-weight: bold;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+}
+
+nav ul li {
+  margin-left: 20px;
+}
+
+nav a {
+  text-decoration: none;
+  color: white;
+  transition: color 0.3s;
+}
+
+nav a:hover,
+nav a.active {
+  color: #f0b90b;
+}
+
+/* ========== BANNER ========== */
+.banner {
+  background-color: rgb(237, 198, 198);
+  height: 400px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
+}
+
+.banner-content {
+  background: rgba(0, 0, 0, 0.6);
+  padding: 20px 40px;
+  border-radius: 10px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #f0b90b;
+  color: #111;
+  text-decoration: none;
+  border-radius: 5px;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background-color: #ffd23f;
+}
+
+/* ========== SẢN PHẨM ========== */
+.products {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.products h2 {
+  margin-bottom: 30px;
+  font-size: 1.8em;
+  color: #111;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.card {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  padding: 15px;
+}
+
+.card img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.card h3 {
+  margin: 10px 0;
+}
+
+/* ========== ABOUT ========== */
+.about {
+  background: #fff;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+/* ========== LIÊN HỆ ========== */
+.contact {
+  background: #fff;
+  max-width: 700px;
+  margin: 40px auto;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.contact h2 {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.contact form {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact input, .contact textarea {
+  margin-bottom: 15px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.contact .info {
+  margin-top: 20px;
+}
+
+/* ========== FOOTER ========== */
+footer {
+  background: #111;
+  color: white;
+  text-align: center;
+  padding: 15px;
+  margin-top: 30px;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .banner {
+    height: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .banner-content h1 {
+    font-size: 1.5em;
+  }
+}
+/* ========== LOGO HÌNH TRÒN NEON ĐỎ NHẤP NHÁY ========== */
+.logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 3px solid #ff1e1e;
+  text-align: center;
+  font-family: "Poppins", sans-serif;
+  font-weight: bold;
+  background: radial-gradient(circle, rgba(40,0,0,1) 0%, rgba(10,0,0,1) 100%);
+  color: #fff;
+  cursor: pointer;
+  animation: flicker 5s infinite; /* 👈 hiệu ứng nhấp nháy */
+  transition: transform 0.3s ease;
+}
+
+/* Chữ chính “T&T” */
+.logo span {
+  font-size: 1.8em;
+  color: #ff4d4d;
+  text-shadow:
+    0 0 5px #ff1e1e,
+    0 0 15px #ff1e1e,
+    0 0 25px #ff4d4d;
+}
+
+/* Chữ phụ “Shoes” */
+.logo p {
+  font-size: 0.9em;
+  margin-top: 4px;
+  color: #fff;
+  letter-spacing: 1px;
+  text-shadow:
+    0 0 3px #ff1e1e,
+    0 0 6px #ff1e1e,
+    0 0 12px #ff4d4d;
+}
+
+/* Hiệu ứng khi hover */
+.logo:hover {
+  transform: scale(1.1) rotate(3deg);
+}
+@keyframes flicker {
+  0%, 18%, 22%, 25%, 53%, 57%, 100% {
+    box-shadow:
+      0 0 5px #ff1e1e,
+      0 0 10px #ff1e1e,
+      0 0 20px #ff1e1e,
+      0 0 40px #ff1e1e,
+      0 0 80px #ff1e1e;
+    border-color: #ff1e1e;
+  }
+  20%, 24%, 55% {
+    box-shadow: none;
+    border-color: #440000;
+  }
+}
+.cart-page {
+    padding: 40px 0;
+    color: var(--text);
+}
+
+.cart-container {
+    width: min(900px, 95%);
+    margin: auto;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    padding: 25px;
+    border-radius: var(--radius);
+    border: 1px solid var(--troker);
+    box-shadow: var(--shadow);
+}
+
+.cart-title {
+    text-align: center;
+    font-size: 26px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: var(--text);
+}
+
